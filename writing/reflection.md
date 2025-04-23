@@ -1,10 +1,10 @@
 # Processing Filesystem Trees
 
-## Add Your Name Here
+## Javier Bejarano
 
 ## Re-type the sentence "I adhered to the Allegheny College Honor Code while completing this project."
 
-TODO: You must retype the sentence here in order to digitally sign your pledge.
+I adhered to the Allegheny College Honor Code while completing this project.
 
 **IMPORTANT:** If you do not type the required sentence then the course
 instructor will not know that you adhered to the Allegheny College Honor Code
@@ -18,7 +18,48 @@ while completing the project.
 
 TODO: Provide the complete command-line for your use of the `treeprocessor` program
 
+Command: `poetry run treeprocessor --directory example-dir`
+
 TODO: Provide the output that the `treeprocessor` program produced
+
+```text
+
+File system traversal tool
+
+Chosen directory: example-dir
+
+Filesystem tree hierarchy
+
+example-dir
+├── filefour (11 bytes)
+├── fileone (26 bytes)
+└── nested-dir
+    ├── filethree (12 bytes)
+    └── filetwo (29 bytes)
+
+Filesystem tree sizes (in bytes)
+
+C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineering-pr
+oject-7-javito350\treeprocessor\example-dir\filefour: 11 bytes
+C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineering-pr
+oject-7-javito350\treeprocessor\example-dir\fileone: 26 bytes
+C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineering-pr
+oject-7-javito350\treeprocessor\example-dir\nested-dir\filethree: 12 bytes
+C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineering-pr
+oject-7-javito350\treeprocessor\example-dir\nested-dir\filetwo: 29 bytes
+
+Filesystem tree statistics
+
+Minimum file size: 11 bytes
+Files with minimum size:
+  - C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineerin
+g-project-7-javito350\treeprocessor\example-dir\filefour
+Maximum file size: 29 bytes
+Files with maximum size:
+  - C:\Users\Javier\Documents\Computer_Science202_Fullcourse\project_7_Processing_Filesystem_Trees\computer-science-202-algorithm-engineerin
+g-project-7-javito350\treeprocessor\example-dir\nested-dir\filetwo
+Average file size: 19.50 bytes
+```
 
 TODO: Make sure that each run is for a unique directory specified on the command-line of `treeprocessor`
 

@@ -12,7 +12,11 @@ def get_file_size(path: Path) -> Tuple[int, str]:
     # (1) the size of the file in bytes and
     # (2) an error message if there was any problem
     # associated with computing the file size
-    return (0, "")
+    try:
+        size = path.stat().st_size
+        return (size, "")
+    except Exception as e:
+        return (0, str(e))
 
 
 def get_full_path(path: Path) -> str:
@@ -22,7 +26,7 @@ def get_full_path(path: Path) -> str:
     # that it must return all of the directories and
     # sub-directories that contain the file and then
     # also give the name of the file in a single string
-    return ""
+    return str(path.resolve())
 
 
 def build_directory_tree(
@@ -45,4 +49,18 @@ def build_directory_tree(
     # rich.tree module to create the tree; note that this is
     # important because using rich.tree will make it easier
     # to visualize the tree in the output of this tool
-    return (None, None)
+    if tree is None:
+        tree = Tree(str(path))
+
+    for item in path.iterdir():
+        if item.is_dir():
+            subtree = tree.add(str(item.name))
+            build_directory_tree(item, subtree, sizes)
+        else:
+            file_size, _ = get_file_size(item)
+            full_path = get_full_path(item)
+            sizes[full_path] = file_size
+            tree.add(f"{item.name} ({file_size} bytes)")
+
+    # return a tuple containing the tree and the dictionary of file sizes
+    return (tree, sizes)

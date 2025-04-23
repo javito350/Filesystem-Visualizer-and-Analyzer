@@ -9,13 +9,14 @@ def calculate_file_stats(
     """Calculate statistics about the sizes of files in a directory."""
     # TODO: calculate the minimum, maximum, and average file sizes;
     # use the values function to get a list of the file sizes
-    min_size = 0
-    max_size = 0
-    avg_size = 0
+    sizes = list(file_sizes.values())
+    min_size = min(sizes)
+    max_size = max(sizes)
+    avg_size = sum(sizes) / len(sizes)
     # TODO: bearing in mind that more than one file might have the minimum or maximum size
     # use list comprehension to create a list of files with the minimum and maximum sizes
-    min_files = []
-    max_files = []
+    min_files = [file for file, size in file_sizes.items() if size == min_size]
+    max_files = [file for file, size in file_sizes.items() if size == max_size]
     # TODO: return the calculated statistics about the files and their sizes,
     # including the names of the files along with minimum and maximum sizes
     return (min_size, min_files, max_size, max_files, avg_size)
