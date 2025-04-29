@@ -174,16 +174,16 @@ Yes, file sizes can differ across operating systems due to variations in file sy
 
 - Windows (`NTFS`):
 
-    - Allocates a minimum block size of 4 KB for even the smallest files.
-    - May result in small files appearing larger than their actual content.
+  - Allocates a minimum block size of 4 KB for even the smallest files.
+  - May result in small files appearing larger than their actual content.
 - Linux (`ext4`):
 
-    - Uses smaller block sizes, leading to more efficient storage for small files.
-    - File sizes are often closer to their actual content size.
+  - Uses smaller block sizes, leading to more efficient storage for small files.
+  - File sizes are often closer to their actual content size.
 - macOS (`APFS`):
 
-    - Includes metadata for features like snapshots and encryption.
-    - This metadata can slightly increase file sizes.
+  - Includes metadata for features like snapshots and encryption.
+  - This metadata can slightly increase file sizes.
 
 For instance, a text file with 100 bytes of content might appear as `4 KB` on `NTFS` but closer to its actual size on `ext4`.
 These differences highlight the importance of understanding the underlying file system when analyzing file sizes.
@@ -194,16 +194,16 @@ Building a hierarchical representation of a filesystem is tricky because of the 
 
 - Smbolic Links:
 
-    - Can create loops in the directory structure, causing infinite recursion if not handled properly.
+  - Can create loops in the directory structure, causing infinite recursion if not handled properly.
 - Restricted Access:
 
-    - Some files or folders might have restricted permissions, leading to errors that need to be gracefully handled.
+  - Some files or folders might have restricted permissions, leading to errors that need to be gracefully handled.
 - Complex Structures:
 
-    - Deeply nested folders can make the tree structure harder to understand and visualize.
+  - Deeply nested folders can make the tree structure harder to understand and visualize.
 - Formatting:
 
-    - Using tools like the rich.tree module requires careful formatting to ensure the hierarchy is clear and accurate.
+  - Using tools like the rich.tree module requires careful formatting to ensure the hierarchy is clear and accurate.
 
 Addressing these challenges requires robust error handling and thoughtful design.
 
