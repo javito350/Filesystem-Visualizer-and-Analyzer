@@ -5,7 +5,6 @@ from typing import Dict, Tuple, Union
 
 from rich.tree import Tree
 
-
 def get_file_size(path: Path) -> Tuple[int, str]:
     """Compute the size of a file in bytes."""
     try:
