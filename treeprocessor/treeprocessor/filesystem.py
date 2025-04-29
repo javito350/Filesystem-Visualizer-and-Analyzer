@@ -7,14 +7,7 @@ from rich.tree import Tree
 
 
 def get_file_size(path: Path) -> Tuple[int, str]:
-    """Compute the size of a file in bytes.
-    
-    Args:
-        path (Path): The path to the file.
-
-    Returns:
-        Tuple[int, str]: A tuple containing the file size in bytes and an error message (if any).
-    """
+    """Compute the size of a file in bytes."""
     try:
         # Get the size of the file in bytes
         size = path.stat().st_size
@@ -25,14 +18,7 @@ def get_file_size(path: Path) -> Tuple[int, str]:
 
 
 def get_full_path(path: Path) -> str:
-    """Get the fully qualified path name for a file.
-    
-    Args:
-        path (Path): The path to the file.
-
-    Returns:
-        str: The fully qualified path name as a string.
-    """
+    """Get the fully qualified path name for a file."""
     # Resolve the path to its absolute form
     return str(path.resolve())
 
@@ -40,16 +26,7 @@ def get_full_path(path: Path) -> str:
 def build_directory_tree(
     path: Path, tree: Union[Tree, None], sizes: Dict[str, int] = {}
 ) -> Tuple[Tree, Dict]:
-    """Recursively build a tree of the directory structure.
-    
-    Args:
-        path (Path): The starting directory path.
-        tree (Union[Tree, None]): The current tree structure (None for the root).
-        sizes (Dict[str, int]): A dictionary to store file paths and their sizes.
-
-    Returns:
-        Tuple[Tree, Dict]: A tuple containing the tree representation and the dictionary of file sizes.
-    """
+    """Recursively build a tree of the directory structure."""
     # Initialize the tree if it is None (root of the directory structure)
     if tree is None:
         tree = Tree(str(path))
