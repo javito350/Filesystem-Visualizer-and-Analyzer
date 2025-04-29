@@ -170,11 +170,42 @@ Average file size: 596954.00 bytes
 
 ### Are there any differences in the sizes of files across different operating systems?
 
-Yes, file sizes can differ across operating systems due to variations in file system implementations. For example, Windows uses `NTFS`, which may allocate a minimum block size of 4 KB for even the smallest files, while Linux file systems like `ext4` may use smaller block sizes, leading to more efficient storage for small files. Additionally, macOS's `APFS` file system includes metadata for features like snapshots and encryption, which can slightly increase file sizes. For instance, a text file with 100 bytes of content might appear as `4 KB` on `NTFS` but closer to its actual size on `ext4`. These differences highlight the importance of understanding the underlying file system when analyzing file sizes. A list of these differences can help developers better understand how file systems behave across platforms.
+Yes, file sizes can differ across operating systems due to variations in file system implementations. Here are some key differences:
+
+- Windows (`NTFS`):
+
+    - Allocates a minimum block size of 4 KB for even the smallest files.
+    - May result in small files appearing larger than their actual content.
+- Linux (`ext4`):
+
+    - Uses smaller block sizes, leading to more efficient storage for small files.
+    - File sizes are often closer to their actual content size.
+- macOS (`APFS`):
+
+    - Includes metadata for features like snapshots and encryption.
+    - This metadata can slightly increase file sizes.
+
+For instance, a text file with 100 bytes of content might appear as `4 KB` on `NTFS` but closer to its actual size on `ext4`.
+These differences highlight the importance of understanding the underlying file system when analyzing file sizes.
 
 ### What is challenging about building a hierarchical representation of a filesystem?
 
-Building a hierarchical representation of a filesystem is tricky because there are many special cases to handle. For example, symbolic links can create loops in the directory structure and this can make the program from running forever. Some files or folders might have restricted access, which can cause errors that need to be handled properly. Another challenge is making sure the tree structure is easy to understand, especially when there are many nested folders. For instance, using the rich.tree module to display the tree requires careful formatting to make sure the structure is clear and accurate. A list of potential challenges, such as handling symbolic links and restricted access, can help guide the development process
+Building a hierarchical representation of a filesystem is tricky because of the following challenges:
+
+- Smbolic Links:
+
+    - Can create loops in the directory structure, causing infinite recursion if not handled properly.
+- Restricted Access:
+
+    - Some files or folders might have restricted permissions, leading to errors that need to be gracefully handled.
+- Complex Structures:
+
+    - Deeply nested folders can make the tree structure harder to understand and visualize.
+- Formatting:
+
+    - Using tools like the rich.tree module requires careful formatting to ensure the hierarchy is clear and accurate.
+
+Addressing these challenges requires robust error handling and thoughtful design.
 
 ### Reference one source code function that you implemented and write one paragraph to explain it
 
@@ -200,7 +231,7 @@ def build_directory_tree(
     return (tree, sizes)
 ```
 
-The `build_directory_tree` function is a recursive function that traverses a directory structure and builds a hierarchical tree representation using the `rich.tree` module. It starts at a given `path` and iterates through its contents. If an item is a directory, the function creates a subtree for it and recursively calls itself to process the directory's contents. If an item is a file, it calculates the file's size using the `get_file_size` function and retrieves its full path using the `get_full_path` function. The file is then added to the tree with its size displayed, and its path and size are stored in the `sizes` dictionary. For example, if the directory contains a file named `example.txt` with a size of `1024 bytes`, the function will add an entry like `example.txt` `(1024 bytes)` to the tree. This function ensures that the entire directory structure is accurately represented while collecting metadata about the files, which can later be used for statistical analysis. The final output is a tuple containing the tree representation and the dictionary of file sizes. A list of file paths and their sizes is stored in the sizes dictionary for further analysis
+The `build_directory_tree` function is a recursive function that traverses a directory structure and builds a hierarchical tree representation using the `rich.tree` module. It starts at a given `path` and iterates through its contents. If an item is a directory, the function creates a subtree for it and recursively calls itself to process the directory's contents. If an item is a file, it calculates the file's size using the `get_file_size` function and retrieves its full path using the `get_full_path` function. The file is then added to the tree with its size displayed, and its path and size are stored in the `sizes` dictionary. For example, if the directory contains a file named `example.txt` with a size of `1024 bytes`, the function will add an entry like `example.txt` `(1024 bytes)` to the tree. This function ensures that the entire directory structure is accurately represented while collecting metadata about the files, which can later be used for statistical analysis. The final output is a tuple containing the tree representation and the dictionary of file sizes.
 
 ### Take Home Points
 
